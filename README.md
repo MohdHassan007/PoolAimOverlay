@@ -2,7 +2,8 @@
 
 A very thin, translucent ruler that floats above any app (`SYSTEM_ALERT_WINDOW`).
 
-- Tap the ruler: a small menu appears with **-** (shorter), **+** (longer) and **x** (hide). Tap elsewhere to close it.
+- Tap the ruler: a small menu appears with **-** (shorter), **+** (longer), **Line / Ruler** (switch mode) and **x** (hide). Tap elsewhere to close it.
+- **Line mode** shows only a plain thin line (no ticks or numbers). It stays on screen and gets longer or shorter with **+** / **-**; its thickness never changes.
 - Drag the ruler to move it. Its length and position are remembered.
 - Ticks are millimetres, half-centimetres and centimetres, taken from the density the phone reports (`xdpi`).
 

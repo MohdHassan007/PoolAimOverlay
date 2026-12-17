@@ -25,6 +25,7 @@ class RulerView(context: Context) : View(context) {
         fun onClose()
         fun onDragStart()
         fun onDragBy(dx: Int, dy: Int)
+        fun onToggleMode()
     }
 
     var listener: Listener? = null
@@ -40,14 +41,19 @@ class RulerView(context: Context) : View(context) {
     var menuOpen: Boolean = false
         private set
 
-    // Geometry (px)
-    private val rulerH = 28 * d
+    /** false = ruler with ticks and numbers, true = just a plain thin line. */
+    var lineMode: Boolean = false
+        private set
+
+    // Geometry (px). The line stays at the same height in both modes.
     private val lineY = 6 * d
-    private val menuTop = rulerH + 4 * d
+    private val rulerH: Float get() = (if (lineMode) 22 else 28) * d
+    private val menuTop: Float get() = rulerH + 4 * d
     private val menuH = 44 * d
     private val btnW = 52 * d
     private val labelW = 68 * d
-    private val menuW = btnW * 3 + labelW
+    private val modeW = 64 * d
+    private val menuW = btnW * 3 + labelW + modeW
 
     private val accent = Color.argb(175, 255, 193, 7) // translucent amber
 
@@ -104,6 +110,12 @@ class RulerView(context: Context) : View(context) {
         invalidate()
     }
 
+    fun setLineMode(on: Boolean) {
+        if (lineMode == on) return
+        lineMode = on
+        invalidate()
+    }
+
     fun desiredWidthPx(): Int {
         val ruler = lengthCm * pxPerCm + padPx
         return max(ruler, if (menuOpen) menuW else 0f).roundToInt()
@@ -135,10 +147,12 @@ class RulerView(context: Context) : View(context) {
 
         // The ruler: one thin line, small ticks, tiny cm numbers.
         canvas.drawLine(0f, lineY, lengthCm * pxPerCm, lineY, linePaint)
-        canvas.drawLines(ticks, tickPaint)
-        val numberY = lineY + 20 * d
-        for (cm in 1..lengthCm) {
-            canvas.drawText(cm.toString(), cm * pxPerCm, numberY, numberPaint)
+        if (!lineMode) {
+            canvas.drawLines(ticks, tickPaint)
+            val numberY = lineY + 20 * d
+            for (cm in 1..lengthCm) {
+                canvas.drawText(cm.toString(), cm * pxPerCm, numberY, numberPaint)
+            }
         }
 
         if (menuOpen) {
@@ -152,7 +166,12 @@ class RulerView(context: Context) : View(context) {
             canvas.drawText("\u2212", btnW / 2, symbolY, symbolPaint)
             canvas.drawText("$lengthCm cm", btnW + labelW / 2, labelY, labelPaint)
             canvas.drawText("+", btnW + labelW + btnW / 2, symbolY, symbolPaint)
-            canvas.drawText("\u00D7", btnW * 2 + labelW + btnW / 2, symbolY, symbolPaint)
+            // Shows the mode you will switch TO.
+            canvas.drawText(
+                if (lineMode) "Ruler" else "Line",
+                btnW * 2 + labelW + modeW / 2, labelY, labelPaint
+            )
+            canvas.drawText("\u00D7", btnW * 2 + labelW + modeW + btnW / 2, symbolY, symbolPaint)
         }
     }
 
@@ -201,7 +220,8 @@ class RulerView(context: Context) : View(context) {
             when {
                 x < btnW -> listener?.onSizeStep(-1)
                 x >= btnW + labelW && x < btnW * 2 + labelW -> listener?.onSizeStep(+1)
-                x >= btnW * 2 + labelW && x <= menuW -> listener?.onClose()
+                x >= btnW * 2 + labelW && x < btnW * 2 + labelW + modeW -> listener?.onToggleMode()
+                x >= btnW * 2 + labelW + modeW && x <= menuW -> listener?.onClose()
             }
             return
         }

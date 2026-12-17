@@ -11,5 +11,5 @@
     <string name="status_no_permission">Overlay permission: not granted</string>
     <string name="status_stopped">Overlay permission granted. Ruler is hidden.</string>
     <string name="status_running">Ruler is showing over your screen.</string>
-    <string name="help_text">Tap the ruler to open its menu: \u2212 makes it shorter, + makes it longer, \u00D7 hides it. Tap elsewhere to close the menu. Drag the ruler to move it.\n\nTicks are millimetres and centimetres, based on the density your phone reports.</string>
+    <string name="help_text">Tap the ruler to open its menu: \u2212 makes it shorter, + makes it longer, Line / Ruler switches between a plain thin line and a ruler with ticks, \u00D7 hides it. Tap elsewhere to close the menu. Drag to move it.\n\nTicks are millimetres and centimetres, based on the density your phone reports.</string>
 </resources>

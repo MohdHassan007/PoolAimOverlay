@@ -81,6 +81,7 @@ class RulerOverlayService : Service(), RulerView.Listener {
         val v = RulerView(this)
         lengthCm = prefs.getInt(KEY_CM, DEFAULT_CM).coerceIn(MIN_CM, maxCm(v))
         v.setLengthCm(lengthCm)
+        v.setLineMode(prefs.getBoolean(KEY_LINE, false))
         v.listener = this
 
         // Touchable (so it can be tapped and dragged) but never steals keyboard focus.
@@ -140,6 +141,7 @@ class RulerOverlayService : Service(), RulerView.Listener {
             .putInt(KEY_CM, lengthCm)
             .putInt(KEY_X, lp.x)
             .putInt(KEY_Y, lp.y)
+            .putBoolean(KEY_LINE, view?.lineMode ?: false)
             .apply()
     }
 
@@ -151,6 +153,13 @@ class RulerOverlayService : Service(), RulerView.Listener {
         val v = view ?: return
         lengthCm = (lengthCm + delta).coerceIn(MIN_CM, maxCm(v))
         v.setLengthCm(lengthCm)
+        applyLayout()
+        savePrefs()
+    }
+
+    override fun onToggleMode() {
+        val v = view ?: return
+        v.setLineMode(!v.lineMode)
         applyLayout()
         savePrefs()
     }
@@ -224,6 +233,7 @@ class RulerOverlayService : Service(), RulerView.Listener {
         private const val KEY_CM = "length_cm"
         private const val KEY_X = "x"
         private const val KEY_Y = "y"
+        private const val KEY_LINE = "line_mode"
         private const val MIN_CM = 3
         private const val DEFAULT_CM = 15
 
