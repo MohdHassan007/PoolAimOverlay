@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PoolAimOverlay</string>
+    <string name="notif_channel_name">Aim overlay</string>
+    <string name="notif_title">Aim overlay is running</string>
+    <string name="notif_text">Drawing shot lines above your game</string>
+    <string name="notif_stop">Stop</string>
+    <string name="btn_grant">Grant overlay permission</string>
+    <string name="btn_start">Start overlay</string>
+    <string name="btn_stop">Stop overlay</string>
+    <string name="btn_demo">Send Demo Shot</string>
+    <string name="status_no_permission">Overlay permission: not granted</string>
+    <string name="status_stopped">Overlay permission granted. Overlay is stopped.</string>
+    <string name="status_running">Overlay is running.</string>
+    <string name="toast_start_first">Start the overlay first</string>
+    <string name="help_text">Broadcast action:\ncom.example.poolaimoverlay.UPDATE_STATE\n\nString extra \"json\" with keys: table {left, top, right, bottom}, radius, cueBall {x, y}, angleRad, balls [{x, y}]. Coordinates are screen pixels. The table rectangle is the playing surface (inner cushion edges).</string>
+</resources>
