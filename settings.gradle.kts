@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PoolAimOverlay"
+rootProject.name = "OverlayRuler"
 include(":app")
