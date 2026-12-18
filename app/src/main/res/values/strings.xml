@@ -3,7 +3,7 @@
     <string name="app_name">Overlay Ruler</string>
     <string name="notif_channel_name">Ruler overlay</string>
     <string name="notif_title">Ruler is showing</string>
-    <string name="notif_text">Tap the ruler to resize it</string>
+    <string name="notif_text">Use the round handles to move, rotate or resize it</string>
     <string name="notif_stop">Hide</string>
     <string name="btn_grant">Grant overlay permission</string>
     <string name="btn_start">Show ruler</string>
@@ -11,5 +11,5 @@
     <string name="status_no_permission">Overlay permission: not granted</string>
     <string name="status_stopped">Overlay permission granted. Ruler is hidden.</string>
     <string name="status_running">Ruler is showing over your screen.</string>
-    <string name="help_text">Tap the ruler to open its menu: \u2212 makes it shorter, + makes it longer, Line / Ruler switches between a plain thin line and a ruler with ticks, \u00D7 hides it. Tap elsewhere to close the menu. Drag to move it.\n\nTicks are millimetres and centimetres, based on the density your phone reports.</string>
+    <string name="help_text">The line has two small round handles.\n\nCentre handle: drag to move the line. Tap it for the menu: \u2212 shorter, + longer, Fit stretches the line across the whole screen at its current angle, Line / Ruler switches between a plain thin line and a ruler with ticks, \u00D7 hides it. Tap elsewhere to close the menu.\n\nEnd handle: drag to rotate and stretch the line freely. It snaps to horizontal, vertical and 45\u00B0 when you get close.\n\nTicks are millimetres and centimetres, based on the density your phone reports.</string>
 </resources>

@@ -1,11 +1,15 @@
 # Overlay Ruler
 
-A very thin, translucent ruler that floats above any app (`SYSTEM_ALERT_WINDOW`).
+A very thin, translucent line or ruler that floats above any app (`SYSTEM_ALERT_WINDOW`).
+The line itself never blocks touches; only its two small round handles are touchable.
 
-- Tap the ruler: a small menu appears with **-** (shorter), **+** (longer), **Line / Ruler** (switch mode) and **x** (hide). Tap elsewhere to close it.
-- **Line mode** shows only a plain thin line (no ticks or numbers). It stays on screen and gets longer or shorter with **+** / **-**; its thickness never changes.
-- Drag the ruler to move it. Its length and position are remembered.
-- Ticks are millimetres, half-centimetres and centimetres, taken from the density the phone reports (`xdpi`).
+- **Centre handle:** drag to move the line. Tap it for a menu: **-** shorter, **+** longer,
+  **Fit** (stretch edge to edge across the whole screen at the current angle),
+  **Line / Ruler** (plain line or ticks and numbers), **x** (hide). Tap elsewhere to close the menu.
+- **End handle:** drag to rotate and stretch the line freely. Snaps to horizontal, vertical and 45 degrees.
+- The line can be as long as the screen diagonal. Its thickness never changes.
+- Length, angle, position and mode are remembered.
+- Ticks are millimetres, half-centimetres and centimetres, from the density the phone reports (`xdpi`).
 
 ## Build
 
@@ -18,4 +22,3 @@ Local: `./gradlew assembleDebug` -> `app/build/outputs/apk/debug/app-debug.apk`.
 
 1. Install the APK, open **Overlay Ruler**, tap **Grant overlay permission** and allow it.
 2. Tap **Show ruler** (allow notifications if asked).
-3. Tap the ruler to resize it, drag to move it.
